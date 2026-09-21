@@ -47,7 +47,7 @@ async def obtener_producto(producto_id : int):
 # Endpoint para la Modificación/Reemplazo total de un producto por ID
 @app.put("/productos/{producto_id}", response_model=Producto)
 async def actualizar_producto(producto_id : int, producto_actualizado : Producto):
-    for producto in producto_id:
+    for producto in productos_db:
         if producto.id == producto_id:
             producto.nombre = producto_actualizado.nombre
             producto.precio = producto_actualizado.precio
@@ -57,9 +57,9 @@ async def actualizar_producto(producto_id : int, producto_actualizado : Producto
 
 # Eliminación del producto en memoria por ID
 @app.delete("/productos/{producto_id}")
-async def eliminar_producto(producto_id : int):
+async def eliminar_producto(producto_id: int):
     for producto in productos_db:
         if producto.id == producto_id:
            productos_db.remove(producto) 
-        return {"mensaje":f"Producto con ID {producto_id} Eliminado con éxito!"}
+           return {"mensaje":f"Producto con ID {producto_id} Eliminado con éxito!"}
     raise HTTPException(status_code=404, detail="Producto no encontrado")
