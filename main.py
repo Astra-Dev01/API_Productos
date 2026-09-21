@@ -62,4 +62,5 @@ async def eliminar_producto(producto_id: int):
         if producto.id == producto_id:
            productos_db.remove(producto) 
            return {"mensaje":f"Producto con ID {producto_id} Eliminado con éxito!"}
+    
     raise HTTPException(status_code=404, detail="Producto no encontrado")
